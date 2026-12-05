@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Awbrey Glen Golf Club — Sprinkler &amp; Irrigation Maps</title>
-<meta name="description" content="Sprinkler and irrigation maps for Awbrey Glen Golf Club. Open any hole to view heads, valves, and spray coverage. By Vyanet Golf Mapping.">
+<title>Awbrey Glen — Mapping Solutions</title>
+<meta name="description" content="Mapping solutions for Awbrey Glen Golf Club. Open a hole to view irrigation, thermal, topography and 3D maps. By Vyanet Golf Mapping.">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -78,14 +78,24 @@ h1{margin:0;font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"
 .tile .soon-lbl{margin-top:6px;font-size:10px;letter-spacing:.04em;text-transform:uppercase;
   color:var(--soon);font-weight:600;font-style:normal}
 
+.legend-line{margin:10px auto 0;max-width:36em;font-size:12px;line-height:1.45;color:var(--muted)}
+
 /* Live holes stay full-color and clearly tappable */
-a.tile{background:var(--card-live);border:1.5px solid var(--club);
-  box-shadow:0 0 0 1px #38734233,0 4px 14px #0005}
-a.tile .num{color:#fff}
-a.tile:hover,a.tile:focus-visible{
+.tile.live{background:var(--card-live);border:1.5px solid var(--club);
+  box-shadow:0 0 0 1px #38734233,0 4px 14px #0005;padding-bottom:10px}
+.tile.live .num{color:#fff}
+.tile.live:hover,.tile.live:focus-within{
   border-color:#c4a35a;box-shadow:0 0 0 1px #c4a35a,0 8px 22px #0006;
-  transform:translateY(-1px);outline:none}
-a.tile:active{transform:translateY(0)}
+  transform:translateY(-1px)}
+.tile-main{display:flex;flex-direction:column;align-items:center;width:100%;
+  color:inherit;text-decoration:none;border-radius:10px}
+.tile-main:focus-visible{outline:2px solid #c4a35a;outline-offset:2px}
+
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:8px;width:100%}
+.pill{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  line-height:1.1;padding:4px 6px;border-radius:999px;border:1px solid #3d6a4a;color:#d8e0da;
+  background:#143024;text-decoration:none;white-space:nowrap}
+a.pill:hover,a.pill:focus-visible{border-color:#c4a35a;color:#fff;background:#1c3d2c;outline:none}
 
 /* Coming soon: official mark, dimmed */
 .tile.soon{opacity:1;cursor:default;pointer-events:none;background:#141c18;border-color:#24302a}
@@ -97,7 +107,7 @@ a.tile:active{transform:translateY(0)}
 footer{margin:28px auto 0;max-width:36em;text-align:center;color:var(--muted);font-size:12px;line-height:1.55}
 footer strong{color:#c5cec8;font-weight:600}
 .install{margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:#121c17}
-@media (prefers-reduced-motion:reduce){a.tile:hover,a.tile:focus-visible,a.tile:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.tile.live:hover,.tile.live:focus-within{transform:none}}
 </style>
 </head>
 <body>
@@ -111,8 +121,9 @@ footer strong{color:#c5cec8;font-weight:600}
 </div>
 <div class="wrap">
 <header>
-  <h1>Sprinkler &amp; Irrigation Maps</h1>
-  <p class="intro">Tap a hole to open its map. Ready holes are highlighted. The rest will appear here as they are finished.</p>
+  <h1>Mapping Solutions</h1>
+  <p class="intro">Tap a hole to open its maps. Ready holes are highlighted. The rest will appear here as they are finished.</p>
+  <p class="legend-line">Pills show the maps on each hole: Irrigation, Thermal, Topo and 3D. On Holes 9 and 17, tap a pill to open that view.</p>
 </header>
 
 <section class="nines" aria-labelledby="front-nine">
@@ -127,9 +138,22 @@ footer strong{color:#c5cec8;font-weight:600}
     <div class="tile soon" aria-disabled="true" aria-label="Hole 4, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">4</span><span class="soon-lbl">Coming soon</span></div>
     <div class="tile soon" aria-disabled="true" aria-label="Hole 5, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">5</span><span class="soon-lbl">Coming soon</span></div>
     <div class="tile soon" aria-disabled="true" aria-label="Hole 6, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">6</span><span class="soon-lbl">Coming soon</span></div>
-    <a class="tile" href="hole7.html" aria-label="Hole 7"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">7</span></a>
+    <div class="tile live">
+      <a class="tile-main" href="hole7.html" aria-label="Hole 7"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">7</span></a>
+      <div class="pills" aria-label="Maps on Hole 7">
+        <span class="pill">Irrigation</span>
+      </div>
+    </div>
     <div class="tile soon" aria-disabled="true" aria-label="Hole 8, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">8</span><span class="soon-lbl">Coming soon</span></div>
-    <a class="tile" href="hole9.html" aria-label="Hole 9"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">9</span></a>
+    <div class="tile live">
+      <a class="tile-main" href="hole9.html" aria-label="Hole 9"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">9</span></a>
+      <div class="pills" aria-label="Maps on Hole 9">
+        <a class="pill" href="hole9.html#v=spray">Irrigation</a>
+        <a class="pill" href="hole9.html#v=thermal">Thermal</a>
+        <a class="pill" href="hole9.html#v=topo">Topo</a>
+        <a class="pill" href="hole9.html#v=3d">3D</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -146,7 +170,15 @@ footer strong{color:#c5cec8;font-weight:600}
     <div class="tile soon" aria-disabled="true" aria-label="Hole 14, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">14</span><span class="soon-lbl">Coming soon</span></div>
     <div class="tile soon" aria-disabled="true" aria-label="Hole 15, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">15</span><span class="soon-lbl">Coming soon</span></div>
     <div class="tile soon" aria-disabled="true" aria-label="Hole 16, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">16</span><span class="soon-lbl">Coming soon</span></div>
-    <a class="tile" href="hole17.html" aria-label="Hole 17"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">17</span></a>
+    <div class="tile live">
+      <a class="tile-main" href="hole17.html" aria-label="Hole 17"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">17</span></a>
+      <div class="pills" aria-label="Maps on Hole 17">
+        <a class="pill" href="hole17.html#v=spray">Irrigation</a>
+        <a class="pill" href="hole17.html#v=thermal">Thermal</a>
+        <a class="pill" href="hole17.html#v=topo">Topo</a>
+        <a class="pill" href="hole17.html#v=3d">3D</a>
+      </div>
+    </div>
     <div class="tile soon" aria-disabled="true" aria-label="Hole 18, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">18</span><span class="soon-lbl">Coming soon</span></div>
   </div>
 </section>
