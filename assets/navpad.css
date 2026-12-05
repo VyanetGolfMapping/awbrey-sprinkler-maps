@@ -1,0 +1,98 @@
+/* Shared pan/zoom D-pad for Awbrey Glen hole pages. */
+#navpad{
+  position:absolute;
+  right:max(8px,env(safe-area-inset-right,0px));
+  z-index:12;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:8px;
+  pointer-events:none;
+  -webkit-user-select:none;
+  user-select:none;
+}
+#navpad.hidden{display:none}
+#navpad button{
+  pointer-events:auto;
+  box-sizing:border-box;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  min-height:44px;
+  padding:0;
+  margin:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:9px;
+  border:1px solid #4a574f;
+  background:rgba(43,55,48,.94);
+  color:#eee;
+  font:600 20px/1 system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  flex:none;
+  position:relative;
+}
+#navpad button:hover{background:#3a4a42}
+#navpad button:active{background:#3f8f5a;border-color:#58b277}
+#navpad button:focus-visible{outline:2px solid #e0b93a;outline-offset:2px}
+#navpad .navpad-toggle{
+  width:48px;
+  height:48px;
+  min-width:48px;
+  min-height:48px;
+  border-radius:12px;
+  background:rgba(18,24,20,.92);
+  border:1px solid #3d4a42;
+  box-shadow:0 2px 10px #0007;
+}
+#navpad.open .navpad-toggle,
+#navpad .navpad-toggle[aria-pressed="true"]{
+  background:#e0b93a;
+  border-color:#f0cf62;
+  color:#111;
+}
+#navpad .navpad-toggle svg{width:26px;height:26px;display:block}
+#navpad.open .navpad-toggle svg{color:#111}
+#navpad .navpad-pad{
+  display:none;
+  pointer-events:auto;
+  background:rgba(18,24,20,.9);
+  border:1px solid #3d4a42;
+  border-radius:12px;
+  padding:8px;
+  box-shadow:0 2px 12px #0008;
+}
+#navpad.open .navpad-pad{display:block}
+#navpad .navpad-grid{
+  display:grid;
+  grid-template-columns:44px 44px 44px;
+  grid-template-rows:44px 44px 44px;
+  gap:6px;
+}
+#navpad .navpad-grid > span{display:block}
+#navpad .navpad-zoom{
+  display:flex;
+  gap:6px;
+  margin-top:6px;
+  justify-content:space-between;
+}
+#navpad .navpad-zoom button{flex:1;width:auto}
+#navpad svg{
+  /* Override the hole page's global `svg{position:absolute}` rule. */
+  position:static;
+  left:auto;
+  top:auto;
+  overflow:visible;
+  pointer-events:none;
+  flex:none;
+  display:block;
+  width:26px;
+  height:26px;
+}
+@media (max-width:600px){
+  #navpad{right:max(6px,env(safe-area-inset-right,0px))}
+  body:has(#navpad:not(.hidden)) #legend{max-width:calc(100vw - 184px)}
+}

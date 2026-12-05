@@ -54,7 +54,8 @@ a.back{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:14p
 #galThumbs button.on{border-color:#e0b93a}
 #galThumbs img{display:block;width:96px;height:72px;object-fit:cover}
 #galThumbs span{position:absolute;left:0;right:0;bottom:0;font-size:11px;background:rgba(0,0,0,.6);padding:1px 0;text-align:center}
-</style></head><body>
+</style><link rel="stylesheet" href="assets/navpad.css">
+</head><body>
 <div id="bar">
  <div class="row vt" id="rowV"><span class="title-row"><a class="back" href="index.html">All holes</a><h1>Awbrey Glen &middot; Hole 11</h1></span></div>
  <div class="row" id="rowS"><span id="secBtns" style="display:contents"></span><span class="sep"></span>
@@ -225,4 +226,36 @@ let gmv=0;$('galImg').addEventListener('pointerdown',e=>{gmv=e.clientX});$('galI
 let gx=null;$('galMain').addEventListener('pointerdown',e=>{gx=e.clientX});$('galMain').addEventListener('pointerup',e=>{if(gx===null)return;const d=e.clientX-gx;gx=null;if(Math.abs(d)>50){showPhoto(gi+(d<0?1:-1))}});
 document.addEventListener('keydown',e=>{if(cur!=='drone')return;if(e.key==='ArrowRight')showPhoto(gi+1);if(e.key==='ArrowLeft')showPhoto(gi-1)});
 (function(){const p=new URLSearchParams(location.hash.slice(1));const v=p.get('v');const s=p.get('s');if(s)curSec=D.secs.find(z=>z.name===s)||null;layout();setView(VIEWS.some(z=>z[0]===v)?v:'spray')})();
-</script></body></html>
+
+/* navpad-hook */
+window.HoleMap=(function(){
+  const api={
+    get sc(){return sc}, set sc(v){sc=v},
+    get tx(){return tx}, set tx(v){tx=v},
+    get ty(){return ty}, set ty(v){ty=v},
+    get cur(){return typeof cur==='undefined'?null:cur},
+    apply(){apply()},
+    zoomAt: typeof zoomAt==='function'?zoomAt:null,
+    fit: typeof fit==='function'?fit:null,
+    fitCurrent(){
+      const r=(typeof curSec!=='undefined'&&curSec&&curSec.r)||(typeof allSec!=='undefined'&&allSec&&allSec.r)||[0,0,D.w,D.h];
+      fit(r);
+    },
+    get cam(){return typeof C==='undefined'?null:C},
+    draw3d(){if(typeof draw3d==='function')draw3d()},
+    reset3d(){if(typeof cam3d==='function')cam3d((typeof curSec!=='undefined'&&curSec)||allSec)},
+    mapSize(){return {w:D.w,h:D.h}},
+    barH: typeof barH==='function'?barH:()=>((document.getElementById('bar')||{}).offsetHeight||0),
+    footH: typeof footH==='function'?footH:()=>((document.getElementById('foot')||{}).offsetHeight||0),
+    get view(){return typeof view!=='undefined'?view:document.getElementById('view')},
+    get stage(){return typeof stage!=='undefined'?stage:document.getElementById('stage')}
+  };
+  if(typeof setView==='function'){
+    const _setView=setView;
+    setView=function(){const r=_setView.apply(this,arguments);if(window.NavPad&&window.NavPad.sync)window.NavPad.sync();return r;};
+  }
+  return api;
+})();
+/* /navpad-hook */
+</script>
+<script src="assets/navpad.js"></script></body></html>

@@ -55,7 +55,8 @@ a.back{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:14p
 #lb .cap{position:absolute;left:0;right:0;bottom:0;padding:10px 60px;text-align:center;font-size:14px;background:#000a}
 #lb button{position:absolute;background:#0009;border:1px solid #fff5;color:#fff;font-size:22px;width:46px;height:46px;border-radius:50%;padding:0}
 #lb .x{top:10px;right:10px}#lb .pv{left:8px;top:50%;transform:translateY(-50%)}#lb .nx{right:8px;top:50%;transform:translateY(-50%)}
-</style></head><body>
+</style><link rel="stylesheet" href="assets/navpad.css">
+</head><body>
 <div id="bar">
  <div class="row vt" id="rowV"><span class="title-row"><a class="back" href="index.html">All holes</a><h1>Awbrey Glen &middot; Hole 1</h1></span></div>
  <div class="row" id="rowS"><span id="secBtns" style="display:contents"></span><span class="sep"></span>
@@ -223,4 +224,36 @@ $('bMore').onclick=()=>{const m=$('more');const o=m.style.display==='block';m.st
 function hashSave(){if(!cur)return;const s=cur!=='drone'&&curSec&&curSec!==allSec?'&s='+encodeURIComponent(curSec.name):'';history.replaceState(null,'','#v='+cur+s)}
 window.addEventListener('resize',()=>{layout();if(cur==='3d')draw3d();else if(cur!=='drone')fit((curSec||allSec).r)});
 (function(){const p=new URLSearchParams(location.hash.slice(1));const v=p.get('v');const s=p.get('s');if(s)curSec=D.secs.find(z=>z.name===s)||null;layout();setView(VIEWS.some(z=>z[0]===v)?v:'spray')})();
-</script></body></html>
+
+/* navpad-hook */
+window.HoleMap=(function(){
+  const api={
+    get sc(){return sc}, set sc(v){sc=v},
+    get tx(){return tx}, set tx(v){tx=v},
+    get ty(){return ty}, set ty(v){ty=v},
+    get cur(){return typeof cur==='undefined'?null:cur},
+    apply(){apply()},
+    zoomAt: typeof zoomAt==='function'?zoomAt:null,
+    fit: typeof fit==='function'?fit:null,
+    fitCurrent(){
+      const r=(typeof curSec!=='undefined'&&curSec&&curSec.r)||(typeof allSec!=='undefined'&&allSec&&allSec.r)||[0,0,D.w,D.h];
+      fit(r);
+    },
+    get cam(){return typeof C==='undefined'?null:C},
+    draw3d(){if(typeof draw3d==='function')draw3d()},
+    reset3d(){if(typeof cam3d==='function')cam3d((typeof curSec!=='undefined'&&curSec)||allSec)},
+    mapSize(){return {w:D.w,h:D.h}},
+    barH: typeof barH==='function'?barH:()=>((document.getElementById('bar')||{}).offsetHeight||0),
+    footH: typeof footH==='function'?footH:()=>((document.getElementById('foot')||{}).offsetHeight||0),
+    get view(){return typeof view!=='undefined'?view:document.getElementById('view')},
+    get stage(){return typeof stage!=='undefined'?stage:document.getElementById('stage')}
+  };
+  if(typeof setView==='function'){
+    const _setView=setView;
+    setView=function(){const r=_setView.apply(this,arguments);if(window.NavPad&&window.NavPad.sync)window.NavPad.sync();return r;};
+  }
+  return api;
+})();
+/* /navpad-hook */
+</script>
+<script src="assets/navpad.js"></script></body></html>

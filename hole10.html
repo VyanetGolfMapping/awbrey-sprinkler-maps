@@ -54,7 +54,8 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 #lb button{position:absolute;font-size:22px;padding:8px 14px;background:rgba(43,55,48,.85)}
 #lbX{top:10px;right:10px}#lbP{left:8px;top:50%;transform:translateY(-50%)}#lbN{right:8px;top:50%;transform:translateY(-50%)}
 a.back{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:14px;padding:7px 11px;border-radius:7px;border:1px solid #4a574f;background:#2b3730;color:#eee;text-decoration:none;white-space:nowrap;cursor:pointer;flex:none}a.back:hover,a.back:focus{background:#3a4a42;outline:none}.title-row{display:flex;align-items:center;gap:8px;flex:none}
-</style></head><body>
+</style><link rel="stylesheet" href="assets/navpad.css">
+</head><body>
 <div id="bar">
  <div class="row vt" id="rowV"><span class="title-row"><a class="back" href="index.html">All holes</a><h1>Awbrey Glen &middot; Hole 10</h1></span></div>
  <div class="row" id="rowS"><span id="secBtns" style="display:contents"></span><span class="sep"></span>
@@ -225,4 +226,36 @@ document.addEventListener('keydown',e=>{if(lbI<0)return;if(e.key==='Escape')clos
 {let sx=null;$('lb').addEventListener('pointerdown',e=>{sx=e.clientX});$('lb').addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50){openLb(lbI+(e.clientX<sx?1:-1))}sx=null})}
 window.addEventListener('resize',()=>{layout();if(cur==='drone'){$('gal').style.top=barH()+'px';$('gal').style.bottom=footH()+'px'}else if(cur==='3d')draw3d();else fit((curSec||allSec).r)});
 (function(){const p=new URLSearchParams(location.hash.slice(1));const v=p.get('v');const s=p.get('s');if(s)curSec=D.secs.find(z=>z.name===s)||null;layout();setView(VIEWS.some(z=>z[0]===v)?v:'spray');const pp=+p.get('p');if(v==='drone'&&pp>=1&&pp<=D.drone.length)openLb(pp-1)})();
-</script></body></html>
+
+/* navpad-hook */
+window.HoleMap=(function(){
+  const api={
+    get sc(){return sc}, set sc(v){sc=v},
+    get tx(){return tx}, set tx(v){tx=v},
+    get ty(){return ty}, set ty(v){ty=v},
+    get cur(){return typeof cur==='undefined'?null:cur},
+    apply(){apply()},
+    zoomAt: typeof zoomAt==='function'?zoomAt:null,
+    fit: typeof fit==='function'?fit:null,
+    fitCurrent(){
+      const r=(typeof curSec!=='undefined'&&curSec&&curSec.r)||(typeof allSec!=='undefined'&&allSec&&allSec.r)||[0,0,D.w,D.h];
+      fit(r);
+    },
+    get cam(){return typeof C==='undefined'?null:C},
+    draw3d(){if(typeof draw3d==='function')draw3d()},
+    reset3d(){if(typeof cam3d==='function')cam3d((typeof curSec!=='undefined'&&curSec)||allSec)},
+    mapSize(){return {w:D.w,h:D.h}},
+    barH: typeof barH==='function'?barH:()=>((document.getElementById('bar')||{}).offsetHeight||0),
+    footH: typeof footH==='function'?footH:()=>((document.getElementById('foot')||{}).offsetHeight||0),
+    get view(){return typeof view!=='undefined'?view:document.getElementById('view')},
+    get stage(){return typeof stage!=='undefined'?stage:document.getElementById('stage')}
+  };
+  if(typeof setView==='function'){
+    const _setView=setView;
+    setView=function(){const r=_setView.apply(this,arguments);if(window.NavPad&&window.NavPad.sync)window.NavPad.sync();return r;};
+  }
+  return api;
+})();
+/* /navpad-hook */
+</script>
+<script src="assets/navpad.js"></script></body></html>
