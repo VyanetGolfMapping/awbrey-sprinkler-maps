@@ -36,3 +36,8 @@
   #viewTabs button{padding:6px 6px;font-size:13px}
   .drone-stills{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 }
+
+/* Photo tab: hide dashed section outlines and labels. Buttons still zoom. */
+#ov .sec, #ov .slab { display: none; }
+body.tab-sections #ov .sec,
+body.tab-sections #ov .slab { display: revert; }

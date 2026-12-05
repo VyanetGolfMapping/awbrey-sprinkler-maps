@@ -177,3 +177,28 @@ window.DroneTab=(function(){
   return {mount,build,show,hide,layout,pauseVideos,stills,videos,openLb,closeLb,
     get lbI(){return lbI}, get lbOpen(){return lbOpen()}};
 })();
+
+/* Hide yellow section boxes on the Photo tab; show them on the map tabs. */
+(function(){
+  function applySecBoxes(){
+    const cur=(window.HoleMap&&typeof HoleMap.cur!=='undefined')?HoleMap.cur:null;
+    const photo=cur==='photo'||(!cur&&document.getElementById('v_photo')&&document.getElementById('v_photo').classList.contains('on'));
+    const show=cur&&cur!=='photo'&&cur!=='drone'&&cur!=='3d';
+    document.body.classList.toggle('tab-photo', !!(photo||cur==='photo'));
+    document.body.classList.toggle('tab-sections', !!show);
+  }
+  function hookSetView(){
+    if(typeof setView==='function' && !setView._secBoxes){
+      const orig=setView;
+      const wrapped=function(){const r=orig.apply(this,arguments);applySecBoxes();return r};
+      wrapped._secBoxes=true;
+      setView=wrapped;
+    }
+    applySecBoxes();
+  }
+  hookSetView();
+  if(window.DroneTab){
+    const _mount=DroneTab.mount;
+    DroneTab.mount=function(){const r=_mount&&_mount.apply(this,arguments);hookSetView();return r};
+  }
+})();
