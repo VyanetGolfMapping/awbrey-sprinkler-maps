@@ -14,73 +14,76 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
 <style>
 :root{
   --bg:#0e1612;
   --bg-2:#121c17;
   --card:#18241e;
-  --card-live:#1a2c22;
+  --card-live:#1c2f24;
   --line:#2a3a32;
-  --line-live:#3d6a4a;
+  --club:#387342;
+  --club-dk:#2b5933;
   --gold:#d4b45a;
-  --gold-2:#f0e6c8;
   --cream:#efe6cc;
   --text:#e8eee9;
   --muted:#8b968f;
-  --live:#5cbf7a;
   --soon:#6a756f;
   --pad:16px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  -webkit-text-size-adjust:100%;text-size-adjust:100%;
-  min-height:100%;}
-body{
-  padding:calc(env(safe-area-inset-top,0px) + 8px) calc(env(safe-area-inset-right,0px) + var(--pad))
-          calc(env(safe-area-inset-bottom,0px) + 28px) calc(env(safe-area-inset-left,0px) + var(--pad));
-}
-.wrap{max-width:720px;margin:0 auto}
-header{text-align:center;padding:18px 8px 22px;border-bottom:1px solid var(--line)}
-.brand{display:flex;flex-direction:column;align-items:center;gap:10px}
-.logo{width:64px;height:64px;border-radius:16px;box-shadow:0 4px 18px #0008,0 0 0 1px #d4b45a55;background:#0e1612}
-.kicker{margin:0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
-h1{margin:4px 0 0;font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
-  font-weight:600;font-size:clamp(1.35rem,5vw,1.85rem);line-height:1.2;color:var(--gold-2);
-  letter-spacing:-0.01em}
-.sub{margin:6px 0 0;font-size:1.02rem;color:var(--text);font-weight:500}
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;min-height:100%}
+body{padding:0 0 calc(env(safe-area-inset-bottom,0px) + 28px)}
+.wrap{max-width:720px;margin:0 auto;padding:0 calc(env(safe-area-inset-right,0px) + var(--pad)) 0 calc(env(safe-area-inset-left,0px) + var(--pad))}
+
+/* Official green wordmark sits on white, as on the club site */
+.mast{background:#fff;padding:calc(env(safe-area-inset-top,0px) + 18px) calc(env(safe-area-inset-right,0px) + var(--pad)) 18px calc(env(safe-area-inset-left,0px) + var(--pad));
+  border-bottom:3px solid var(--club)}
+.mast-inner{max-width:720px;margin:0 auto;display:flex;justify-content:center}
+.mast img{display:block;width:min(420px,100%);height:auto}
+
+header{text-align:center;padding:18px 0 8px}
+h1{margin:0;font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  font-weight:600;font-size:clamp(1.15rem,4.4vw,1.45rem);line-height:1.25;color:var(--cream);letter-spacing:-0.01em}
 .byline{margin:8px 0 0;font-size:13px;color:var(--muted)}
 .byline strong{color:var(--cream);font-weight:600}
-.intro{margin:14px auto 0;max-width:36em;font-size:14px;line-height:1.5;color:#c5cec8}
+.intro{margin:12px auto 0;max-width:36em;font-size:14px;line-height:1.5;color:#c5cec8}
+
 .nines{margin-top:22px}
 .nine-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
   margin:0 2px 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.nine-h h2{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.nine-h h2{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#c4a35a;font-weight:700}
 .nine-h span{font-size:12px;color:var(--muted)}
+
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media (min-width:540px){.grid{gap:14px}}
-.tile{--ring:var(--line);display:flex;flex-direction:column;background:var(--card);
-  border:1px solid var(--ring);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;
-  min-width:0;position:relative}
-a.tile{background:var(--card-live);--ring:var(--line-live);
-  box-shadow:0 1px 0 #ffffff0d inset}
+
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:14px 8px 12px;color:inherit;text-decoration:none;min-width:0;text-align:center}
+.tile .ag{width:72%;max-width:120px;height:auto;display:block;margin:0 auto 8px;
+  filter:none}
+.tile .num{font-family:Georgia,"Iowan Old Style",Palatino,serif;font-size:clamp(1.35rem,5.5vw,1.7rem);
+  font-weight:700;line-height:1;color:#d8e0da;letter-spacing:-0.03em}
+.tile .soon-lbl{margin-top:6px;font-size:10px;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--soon);font-weight:600;font-style:normal}
+
+/* Live holes stay full-color and clearly tappable */
+a.tile{background:var(--card-live);border:1.5px solid var(--club);
+  box-shadow:0 0 0 1px #38734233,0 4px 14px #0005}
+a.tile .num{color:#fff}
 a.tile:hover,a.tile:focus-visible{
-  border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 8px 22px #0006;
+  border-color:#c4a35a;box-shadow:0 0 0 1px #c4a35a,0 8px 22px #0006;
   transform:translateY(-1px);outline:none}
 a.tile:active{transform:translateY(0)}
-.tile.soon{opacity:.72;cursor:default;pointer-events:none}
-.ph{aspect-ratio:3/4;background:linear-gradient(180deg,#1a2620,#141c18);position:relative;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-family:Georgia,"Iowan Old Style",Palatino,serif;font-size:clamp(2.2rem,8vw,2.8rem);
-  color:#c5cec826;font-weight:700;letter-spacing:-0.04em}
-.badge{position:absolute;top:8px;left:8px;background:#0e1612e6;color:var(--live);
-  border:1px solid #5cbf7a66;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  padding:3px 7px;border-radius:999px}
-.meta{padding:8px 8px 10px;display:flex;flex-direction:column;gap:2px;min-height:4.4em}
-.hole{font-size:13px;font-weight:700;color:var(--cream);letter-spacing:.01em}
-.counts{font-size:11px;color:#c5cec8;line-height:1.35}
-.soon-lbl{font-size:11px;color:var(--soon);font-style:italic}
+
+/* Coming soon: official mark, dimmed */
+.tile.soon{opacity:1;cursor:default;pointer-events:none;background:#141c18;border-color:#24302a}
+.tile.soon .ag{opacity:.38;filter:grayscale(1)}
+.tile.soon .num{color:#6a756f;font-weight:600}
+
 footer{margin:28px auto 0;max-width:36em;text-align:center;color:var(--muted);font-size:12px;line-height:1.55}
 footer strong{color:#c5cec8;font-weight:600}
 .install{margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:#121c17}
@@ -88,15 +91,16 @@ footer strong{color:#c5cec8;font-weight:600}
 </style>
 </head>
 <body>
+<div class="mast">
+  <div class="mast-inner">
+    <img src="assets/logo-green.png" width="720" height="160" alt="Awbrey Glen Golf Club">
+  </div>
+</div>
 <div class="wrap">
 <header>
-  <div class="brand">
-    <img class="logo" src="assets/apple-touch-icon.png" width="64" height="64" alt="">
-    <p class="kicker">Awbrey Glen Golf Club</p>
-    <h1>Sprinkler &amp; Irrigation Maps</h1>
-    <p class="byline">by <strong>Vyanet Golf Mapping</strong></p>
-  </div>
-  <p class="intro">Tap a hole to open its map. Live holes show sprinkler heads, valves, and 75-foot spray coverage. The rest will appear here as they are finished.</p>
+  <h1>Sprinkler &amp; Irrigation Maps</h1>
+  <p class="byline">by <strong>Vyanet Golf Mapping</strong></p>
+  <p class="intro">Tap a hole to open its map. Ready holes are highlighted. The rest will appear here as they are finished.</p>
 </header>
 
 <section class="nines" aria-labelledby="front-nine">
@@ -105,33 +109,15 @@ footer strong{color:#c5cec8;font-weight:600}
     <span>Holes 1–9</span>
   </div>
   <div class="grid">
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">1</span></div><div class="meta"><div class="hole">Hole 1</div><div class="soon-lbl">Coming soon</div></div></div>
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">2</span></div><div class="meta"><div class="hole">Hole 2</div><div class="soon-lbl">Coming soon</div></div></div>
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">3</span></div><div class="meta"><div class="hole">Hole 3</div><div class="soon-lbl">Coming soon</div></div></div>
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">4</span></div><div class="meta"><div class="hole">Hole 4</div><div class="soon-lbl">Coming soon</div></div></div>
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">5</span></div><div class="meta"><div class="hole">Hole 5</div><div class="soon-lbl">Coming soon</div></div></div>
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">6</span></div><div class="meta"><div class="hole">Hole 6</div><div class="soon-lbl">Coming soon</div></div></div>
-    <a class="tile" href="hole7.html">
-      <div class="ph">
-        <img src="assets/thumb-07.jpg" width="420" height="560" alt="Hole 7 sprinkler map, tee through green">
-        <span class="badge">Live</span>
-      </div>
-      <div class="meta">
-        <div class="hole">Hole 7</div>
-        <div class="counts">68 heads · 14 valves</div>
-      </div>
-    </a>
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">8</span></div><div class="meta"><div class="hole">Hole 8</div><div class="soon-lbl">Coming soon</div></div></div>
-    <a class="tile" href="hole9.html">
-      <div class="ph">
-        <img src="assets/thumb-09.jpg" width="420" height="560" alt="Hole 9 sprinkler map, tee through green">
-        <span class="badge">Live</span>
-      </div>
-      <div class="meta">
-        <div class="hole">Hole 9</div>
-        <div class="counts">99 heads · 15 valves</div>
-      </div>
-    </a>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 1, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">1</span><span class="soon-lbl">Coming soon</span></div>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 2, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">2</span><span class="soon-lbl">Coming soon</span></div>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 3, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">3</span><span class="soon-lbl">Coming soon</span></div>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 4, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">4</span><span class="soon-lbl">Coming soon</span></div>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 5, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">5</span><span class="soon-lbl">Coming soon</span></div>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 6, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">6</span><span class="soon-lbl">Coming soon</span></div>
+    <a class="tile" href="hole7.html" aria-label="Hole 7"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">7</span></a>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 8, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">8</span><span class="soon-lbl">Coming soon</span></div>
+    <a class="tile" href="hole9.html" aria-label="Hole 9"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">9</span></a>
   </div>
 </section>
 
@@ -141,24 +127,15 @@ footer strong{color:#c5cec8;font-weight:600}
     <span>Holes 10–18</span>
   </div>
   <div class="grid">
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">10</span></div><div class="meta"><div class="hole">Hole 10</div><div class="soon-lbl">Coming soon</div></div></div>
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">11</span></div><div class="meta"><div class="hole">Hole 11</div><div class="soon-lbl">Coming soon</div></div></div>
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">12</span></div><div class="meta"><div class="hole">Hole 12</div><div class="soon-lbl">Coming soon</div></div></div>
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">13</span></div><div class="meta"><div class="hole">Hole 13</div><div class="soon-lbl">Coming soon</div></div></div>
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">14</span></div><div class="meta"><div class="hole">Hole 14</div><div class="soon-lbl">Coming soon</div></div></div>
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">15</span></div><div class="meta"><div class="hole">Hole 15</div><div class="soon-lbl">Coming soon</div></div></div>
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">16</span></div><div class="meta"><div class="hole">Hole 16</div><div class="soon-lbl">Coming soon</div></div></div>
-    <a class="tile" href="hole17.html">
-      <div class="ph">
-        <img src="assets/thumb-17.jpg" width="420" height="560" alt="Hole 17 sprinkler map, tee through green">
-        <span class="badge">Live</span>
-      </div>
-      <div class="meta">
-        <div class="hole">Hole 17</div>
-        <div class="counts">70 heads · 10 valves</div>
-      </div>
-    </a>
-    <div class="tile soon" aria-disabled="true"><div class="ph"><span class="num">18</span></div><div class="meta"><div class="hole">Hole 18</div><div class="soon-lbl">Coming soon</div></div></div>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 10, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">10</span><span class="soon-lbl">Coming soon</span></div>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 11, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">11</span><span class="soon-lbl">Coming soon</span></div>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 12, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">12</span><span class="soon-lbl">Coming soon</span></div>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 13, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">13</span><span class="soon-lbl">Coming soon</span></div>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 14, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">14</span><span class="soon-lbl">Coming soon</span></div>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 15, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">15</span><span class="soon-lbl">Coming soon</span></div>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 16, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">16</span><span class="soon-lbl">Coming soon</span></div>
+    <a class="tile" href="hole17.html" aria-label="Hole 17"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">17</span></a>
+    <div class="tile soon" aria-disabled="true" aria-label="Hole 18, coming soon"><img class="ag" src="assets/ag-mark.png" width="512" height="512" alt=""><span class="num">18</span><span class="soon-lbl">Coming soon</span></div>
   </div>
 </section>
 
