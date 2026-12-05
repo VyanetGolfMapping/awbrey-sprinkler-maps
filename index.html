@@ -41,16 +41,16 @@ body{padding:0 0 calc(env(safe-area-inset-bottom,0px) + 28px)}
 
 /* Slim Vyanet bar — background matches the logo field exactly (#0a0a0a) */
 .brand-bar{background:var(--vyanet-black);display:flex;justify-content:center;align-items:center;
-  padding:calc(env(safe-area-inset-top,0px) + 8px) calc(env(safe-area-inset-right,0px) + var(--pad)) 8px calc(env(safe-area-inset-left,0px) + var(--pad))}
-.brand-bar img{display:block;height:40px;width:auto}
-@media (min-width:540px){.brand-bar img{height:48px}}
-@media (min-width:800px){.brand-bar img{height:52px}}
+  padding:calc(env(safe-area-inset-top,0px) + 14px) calc(env(safe-area-inset-right,0px) + var(--pad)) 14px calc(env(safe-area-inset-left,0px) + var(--pad))}
+.brand-bar img{display:block;height:72px;width:auto;max-width:100%}
+@media (min-width:540px){.brand-bar img{height:88px}}
+@media (min-width:800px){.brand-bar img{height:100px}}
 
 /* Official green wordmark sits on white, below the Vyanet bar */
 .mast{background:#fff;padding:16px calc(env(safe-area-inset-right,0px) + var(--pad)) 16px calc(env(safe-area-inset-left,0px) + var(--pad));
   border-bottom:3px solid var(--club)}
 .mast-inner{max-width:720px;margin:0 auto;display:flex;justify-content:center}
-.mast img{display:block;width:min(420px,100%);height:auto}
+.mast img{display:block;width:min(320px,100%);height:auto}
 
 header{text-align:center;padding:18px 0 8px}
 h1{margin:0;font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
