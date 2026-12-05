@@ -41,10 +41,11 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 #hint3d{position:absolute;z-index:6;right:8px;display:none;background:rgba(18,24,20,.88);border:1px solid #3d4a42;border-radius:10px;padding:6px 8px;font-size:12px}
 #hint3d button{font-size:12px;padding:4px 8px}
 #loading{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);background:#000b;padding:10px 16px;border-radius:8px;display:none}
-@media (max-width:600px){#rowV{flex-wrap:wrap;row-gap:6px}#rowV h1{flex-basis:100%}#bar h1{font-size:14px}.vt button{padding:7px 9px}button,input{font-size:13px;padding:7px 9px}#legend{font-size:11px}}
+@media (max-width:600px){#rowV{flex-wrap:wrap;row-gap:6px}#rowV .title-row{flex-basis:100%}#rowV h1{flex-basis:auto}#bar h1{font-size:14px}.vt button{padding:7px 9px}button,input{font-size:13px;padding:7px 9px}#legend{font-size:11px}}
+a.back{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:14px;padding:7px 11px;border-radius:7px;border:1px solid #4a574f;background:#2b3730;color:#eee;text-decoration:none;white-space:nowrap;cursor:pointer;flex:none}a.back:hover,a.back:focus{background:#3a4a42;outline:none}.title-row{display:flex;align-items:center;gap:8px;flex:none}
 </style></head><body>
 <div id="bar">
- <div class="row vt" id="rowV"><h1>Awbrey Glen &middot; Hole 17</h1></div>
+ <div class="row vt" id="rowV"><span class="title-row"><a class="back" href="index.html">All holes</a><h1>Awbrey Glen &middot; Hole 17</h1></span></div>
  <div class="row" id="rowS"><span id="secBtns" style="display:contents"></span><span class="sep"></span>
   <button id="bHeads">Heads</button><button id="bLabels">Numbers</button><span class="sep"></span>
   <input id="q" placeholder="Find head e.g. 171-17" enterkeyhint="search"><button id="bFind">Find</button></div>
