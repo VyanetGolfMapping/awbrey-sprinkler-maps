@@ -1,0 +1,48 @@
+/* Awbrey Glen per-head maintenance log (assets/headlog.js) */
+#pop .hlRow{margin-top:8px}
+#pop .hlBtn{pointer-events:auto;display:block;width:100%;min-height:40px;padding:8px 12px;border-radius:8px;border:1px solid #1c6fd0;background:#2f8cf0;color:#fff;
+ font:700 14px system-ui,-apple-system,Segoe UI,Arial,sans-serif;cursor:pointer;text-align:center;box-shadow:0 1px 3px #0004;touch-action:manipulation}
+#pop .hlBtn:hover{filter:brightness(1.08)}#pop .hlBtn:active{transform:translateY(1px)}
+#hlRoot{display:none;position:fixed;inset:0;z-index:60;font:14px/1.35 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#111}
+#hlRoot.on{display:block}
+#hlBack{position:absolute;inset:0;background:#000b}
+#hlSheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 24px));max-height:min(86vh,720px);max-height:min(86dvh,720px);
+ display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 10px 40px #000c;overflow:hidden}
+#hlHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 16px 10px;background:#13314f;color:#fff;flex:none}
+#hlTitle{font-weight:800;font-size:18px}#hlSub{color:#bcd6f2;font-size:13px;margin-top:1px}
+#hlClose{flex:none;width:40px;height:40px;margin:-6px -8px 0 0;border:0;border-radius:50%;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+#hlClose:hover{background:#ffffff22}
+#hlBody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 16px;flex:1 1 auto;overscroll-behavior:contain}
+#hlNote{display:none;background:#fff4d6;border:1px solid #e8c766;color:#6b4e00;border-radius:8px;padding:7px 10px;font-size:12.5px;margin-bottom:10px}
+#hlList{max-height:34vh;max-height:34dvh;overflow-y:auto;margin-bottom:12px;overscroll-behavior:contain}
+.hlCount{font-size:12px;color:#556;margin-bottom:6px}
+.hlEmpty{color:#667;padding:12px;background:#f2f5f8;border-radius:8px;text-align:center}
+.hlEntry{border:1px solid #d5dde6;border-left:4px solid #2f8cf0;border-radius:8px;padding:8px 10px;margin-bottom:8px;background:#fbfdff}
+.hlMeta{display:flex;justify-content:space-between;gap:8px;font-size:13px}.hlMeta span{color:#345;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.hlTxt{margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere}
+.hlDel,.hlDelYes,.hlDelNo{margin-top:6px;min-height:34px;padding:5px 12px;border-radius:7px;border:1px solid #c9a4a0;background:#fff;color:#b3261e;font:600 13px system-ui,Arial;cursor:pointer}
+.hlDelYes{background:#b3261e;color:#fff;border-color:#b3261e}.hlDelNo{color:#333;border-color:#9ab;margin-left:6px}.hlDelAsk{margin-top:6px;color:#b3261e;font-weight:600}
+#hlForm{border-top:1px solid #dde4ec;padding-top:10px}
+#hlFT{font-weight:800;font-size:15px;margin-bottom:6px}
+.hlF{margin-bottom:9px}.hlF label{display:block;font-weight:700;font-size:13px;margin-bottom:3px;color:#234}
+#hlRoot input[type=text],#hlRoot input[type=date],#hlRoot input[type=password],#hlRoot textarea{width:100%;box-sizing:border-box;font:16px system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+ padding:11px 10px;min-height:44px;border:1px solid #9ab;border-radius:8px;background:#fff;color:#111;-webkit-appearance:none;appearance:none}
+#hlRoot textarea{resize:vertical;min-height:96px}
+#hlRoot input:focus,#hlRoot textarea:focus{outline:2px solid #2f8cf0;outline-offset:0;border-color:#2f8cf0}
+#hlErr{min-height:18px;color:#b3261e;font-weight:600;font-size:13px;margin:2px 0 4px}
+#hlDemo{font-size:12.5px;color:#7a5a00;margin-bottom:8px}#hlDemo.ok{color:#1d7a3e}
+.hlBtns{display:flex;gap:8px;justify-content:flex-end}
+.hlBtns button{min-height:44px;padding:9px 16px;border-radius:9px;border:1px solid #9ab;background:#eef2f6;color:#111;font:700 15px system-ui,Arial;cursor:pointer}
+#hlSave,#hlPassOk{background:#2f9a55;color:#fff;border-color:#2f9a55}#hlSave{width:100%}
+.hlBtns button:disabled{opacity:.55;cursor:default}
+#hlPassWrap{display:none;position:absolute;inset:0;background:#000a;align-items:center;justify-content:center;padding:16px}
+#hlPassWrap.on{display:flex}
+#hlPassForm{background:#fff;border-radius:12px;padding:16px;width:100%;max-width:340px;box-shadow:0 8px 30px #000c}
+#hlPassForm b{font-size:17px}#hlPassForm p{margin:5px 0 10px;color:#555;font-size:13px}
+#hlPassErr{min-height:18px;color:#b3261e;font-size:13px;margin:6px 0}
+@media (max-width:600px){
+ #hlSheet{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:90vh;max-height:90dvh;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom,0)}
+ #hlList{max-height:30vh;max-height:30dvh}
+ #hlHead{padding:12px 14px 8px}#hlBody{padding:10px 14px 18px}
+}
+#hlTrap{position:fixed;left:-200px;top:0;width:10px;height:10px;opacity:0;font-size:16px;border:0;padding:0}
