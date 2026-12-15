@@ -114,7 +114,7 @@ let sprayStale = false;
 function render(h){
   h.el.setAttribute('cx', h.x); h.el.setAttribute('cy', h.y);
   if (h.lb){ h.lb.setAttribute('x', h.x + R * 1.3); h.lb.setAttribute('y', h.y - R * 1.1); }
-  if (h.sg) h.sg.setAttribute('transform', 'translate(' + h.x + ' ' + h.y + ') rotate(' + (isFan(h) ? h.a : hsh(h.id)) + ')');
+  if (h.sg) { const tr = 'translate(' + h.x + ' ' + h.y + ') rotate(' + (isFan(h) ? h.a : hsh(h.id)) + ')'; h.sg.setAttribute('transform', tr); if (h.sf) h.sf.setAttribute('transform', tr); }
   sprayStale = true;
 }
 function setState(h, s){ h.x = s.x; h.y = s.y; if (isFan(h) && s.a != null) h.a = s.a; render(h); }
