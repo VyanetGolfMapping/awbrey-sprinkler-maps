@@ -209,6 +209,7 @@ $e('edReset').onclick = async () => {
   if (unlocked){
     if (!confirm('Reset Hole ' + HOLE + ' to the original layout? This removes all saved changes for this hole.')) return;
     pushAll(); applyEdits({});
+    if (RemoteAdapter.enabled) toast('Resetting…', 15000);
     try { const where = await persist({}); savedState = snapshot(); toast(savedMsg(where, 'Hole ' + HOLE + ' reset to the original layout.'), 4000); }
     catch(e){ savedState = snapshot(); toast('Reset on this device, but couldn\'t reach the shared database (' + e.message + ').', 7000); }
   } else { pushAll(); applyEdits({}); toast('Back to the original layout (demo).'); }
@@ -264,7 +265,7 @@ function askPass(){
     const done = v => { m.classList.remove('on'); $e('edForm').onsubmit = null; $e('edCancel').onclick = null; res(v); };
     $e('edCancel').onclick = () => done(false);
     $e('edForm').onsubmit = async ev => { ev.preventDefault();
-      const v = inp.value; let ok = null; $e('edOk').disabled = true;
+      const v = inp.value; let ok = null; $e('edOk').disabled = true; err.textContent = 'Checking…';
       if (RemoteAdapter.enabled){ try { ok = await RemoteAdapter.check(v); } catch(e){ ok = null; } }
       if (ok === null) ok = (await sha256hex(v)) === CONFIG.passHash;   // local check when the shared database is off / not set up
       $e('edOk').disabled = false;
@@ -290,6 +291,7 @@ function savedMsg(where, what){
 async function doSave(thenExit){
   if (!unlocked && !(await askPass())){ sync(); return; }
   const edits = diffFromOrig(), n = Object.keys(edits).length;
+  if (RemoteAdapter.enabled) toast('Saving…', 15000);
   try { const where = await persist(edits); savedState = snapshot(); sessionStart = snapshot();
     toast(savedMsg(where, n + ' changed head' + (n === 1 ? '' : 's') + ' on Hole ' + HOLE + '.'), 4000);
     if (thenExit){ editing = false; undoStack = []; clearSel(); }
