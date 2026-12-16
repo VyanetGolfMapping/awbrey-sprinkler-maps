@@ -4,13 +4,18 @@
    To add a hole, append its number, e.g. data-sprinkler-sheets="1,2", and add
    assets/sheets/holeN_sheet.webp (about 1600 px wide) and assets/sheets/holeN_sheet_thumb.webp.
    The script adds a small preview + "Sprinkler sheet" button under that hole's tabs;
-   clicking opens the full sheet in a lightbox (tap the sheet or use +/- to zoom, drag to pan). */
+   clicking opens the full sheet in a lightbox (tap the sheet or use +/- to zoom, drag to pan).
+   A hole that also has a separate green sheet is listed in data-sprinkler-green-sheets="15" and gets a
+   second button ("Green sheet") for assets/sheets/holeN_green_sheet.webp + holeN_green_sheet_thumb.webp;
+   its first button then reads "Fairway sheet". */
 (function () {
   'use strict';
   var list = (document.body.getAttribute('data-sprinkler-sheets') || '')
     .split(',').map(function (s) { return parseInt(s.trim(), 10); })
     .filter(function (n) { return n >= 1 && n <= 18; });
   if (!list.length) return;
+  var greens = (document.body.getAttribute('data-sprinkler-green-sheets') || '')
+    .split(',').map(function (s) { return parseInt(s.trim(), 10); });
 
   var css = document.createElement('style');
   css.textContent = [
@@ -105,12 +110,13 @@
     fit = Math.min(vw / img.naturalWidth, vh / img.naturalHeight) * 0.98;
     scale = fit; tx = 0; ty = 0; clamp(); apply();
   }
-  function open(n, btn) {
+  function open(n, btn, kind) {
     if (!lb) build();
     lastFocus = btn || document.activeElement;
-    title.textContent = 'Hole ' + n + ' sprinkler sheet';
-    full.href = 'assets/sheets/hole' + n + '_sheet.webp';
-    img.alt = 'Hole ' + n + ' colour-coded sprinkler sheet';
+    var label = kind ? kind + ' sprinkler sheet' : 'sprinkler sheet';
+    title.textContent = 'Hole ' + n + ' ' + label;
+    full.href = 'assets/sheets/hole' + n + (kind === 'green' ? '_green' : '') + '_sheet.webp';
+    img.alt = 'Hole ' + n + ' colour-coded ' + label;
     lb.hidden = false; document.documentElement.style.overflow = 'hidden';
     img.onload = reset; img.src = full.href; if (img.complete && img.naturalWidth) reset();
     lb.querySelector('[data-z="x"]').focus();
@@ -124,11 +130,15 @@
     var main = document.querySelector('.tile-main[href="hole' + n + '.html"]');
     if (!main) return;
     var tile = main.closest('.tile'); if (!tile || tile.querySelector('.sheet-btn')) return;
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'sheet-btn';
-    b.setAttribute('aria-label', 'Hole ' + n + ' sprinkler sheet');
-    b.innerHTML = '<img src="assets/sheets/hole' + n + '_sheet_thumb.webp" alt="" loading="lazy" decoding="async"><span>Sprinkler sheet</span>';
-    b.addEventListener('click', function () { open(n, b); });
-    tile.appendChild(b);
+    var two = greens.indexOf(n) >= 0;
+    (two ? ['fairway', 'green'] : ['']).forEach(function (kind) {
+      var b = document.createElement('button'), label = kind ? kind + ' sheet' : 'sprinkler sheet';
+      b.type = 'button'; b.className = 'sheet-btn';
+      b.setAttribute('aria-label', 'Hole ' + n + ' ' + (kind ? kind + ' sprinkler sheet' : 'sprinkler sheet'));
+      b.innerHTML = '<img src="assets/sheets/hole' + n + (kind === 'green' ? '_green' : '') + '_sheet_thumb.webp" alt="" loading="lazy" decoding="async"><span>' +
+        label.charAt(0).toUpperCase() + label.slice(1) + '</span>';
+      b.addEventListener('click', function () { open(n, b, kind); });
+      tile.appendChild(b);
+    });
   });
 })();
