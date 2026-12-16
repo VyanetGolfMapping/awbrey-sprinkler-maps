@@ -35,7 +35,7 @@ var btn = document.createElement('button');
 btn.id = 'bThermSpray'; btn.type = 'button'; btn.textContent = 'Show spray';
 btn.setAttribute('aria-pressed', 'false'); btn.title = 'Show or hide the sprinkler spray coverage on the thermal view';
 var row = document.getElementById('rowS'), ht = document.getElementById('headTools');
-if (ht && ht.nextSibling) row.insertBefore(btn, ht.nextSibling); else row.appendChild(btn);
+row.insertBefore(btn, row.firstChild); // first in the row so it is visible on phones without scrolling the row
 btn.onclick = function(){ setOn(!on); };
 
 function thermalOn(){ return cur === 'thermal' && on; }
