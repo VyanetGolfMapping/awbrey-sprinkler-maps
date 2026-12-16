@@ -31,7 +31,7 @@ st.textContent = '#saCv{position:absolute;left:0;top:0;width:100%;height:100%;po
 document.head.appendChild(st);
 
 function headById(id){ for (var i = 0; i < D.heads.length; i++) if (D.heads[i].id === id) return D.heads[i]; return null; }
-function isSprayTab(){ return typeof cur !== 'undefined' && (cur === 'ids' || cur === 'spray'); }
+function isSprayTab(){ return typeof cur !== 'undefined' && (cur === 'ids' || cur === 'spray' || (cur === 'thermal' && window.ThermalSpray && ThermalSpray.on)); } /* + Thermal tab with Show spray on */
 function btnHtml(h){
   if (h.kind === 'valve' || !isSprayTab()) return '';
   var on = playId === h.id;
