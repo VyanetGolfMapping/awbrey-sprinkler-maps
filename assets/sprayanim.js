@@ -4,7 +4,7 @@
  * Tap a head, press "Play" in its popup: a sprinkler jet sweeps around the head
  * (a full circle for a 360 head, back and forth across the half for a 180 head,
  * facing the head's CURRENT direction, including after Edit rotation), reaching
- * 60 ft, leaving a fading wet trail. Press "Stop" to end it.
+ * the edge of that head's fitted coverage circle, leaving a fading wet trail. Press "Stop" to end it.
  *
  * Drawn on one transparent canvas laid over the map (requestAnimationFrame), so
  * it stays smooth on phones. Stops when another head is tapped, the head is
@@ -94,7 +94,7 @@ function frame(now){
   if (!h || !isSprayTab() || (typeof selId !== 'undefined' && selId !== playId)){ stop(); return; }
   resize(); cx.clearRect(0, 0, cw, chh);
   var t = (now - t0) / 1000, half = h.t === 180 && h.a != null, base = half ? h.a * Math.PI / 180 : 0;
-  var sx = tx + h.x * sc, sy = ty + h.y * sc, R = R_FT * sc;
+  var sx = tx + h.x * sc, sy = ty + h.y * sc, R = (h.sr || R_FT) * sc; // reach = this head's fitted coverage radius
   if (sx > -R && sx < cw + R && sy > -R && sy < chh + R){
     cx.save(); cx.translate(sx, sy); cx.rotate(base);
     var a = angAt(half, t), dv = Math.sign(angAt(half, t + 0.01) - angAt(half, t - 0.01)) || 1;
