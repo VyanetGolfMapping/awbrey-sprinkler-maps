@@ -54,7 +54,9 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 .g .pd{stroke:#178a39;stroke-opacity:.95}
 .sph{display:none}
 .sp.on .sph{display:inline}
-.sarc{fill:none;stroke:#fff;stroke-opacity:.9;stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sarc{fill:none;stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.y .sarc{stroke:#8a6400;stroke-opacity:.95}
+.g .sarc{stroke:#0b5e26;stroke-opacity:.95}
 .sp.on .pe{stroke-width:2.6}
 .sp.on .pd{stroke-width:2}
 #spray.hasSel .spf{opacity:.6}
@@ -120,10 +122,9 @@ const gFG=mk('g',{class:'spLayer g'}),gFY=mk('g',{class:'spLayer y'}),gSO=mk('g'
 gSp.append(gFG,gFY,gSO);
 const FULLD=`M${RS} 0A${RS} ${RS} 0 1 1 ${-RS} 0A${RS} ${RS} 0 1 1 ${RS} 0Z`,HALFD=`M0 0L0 ${-RS}A${RS} ${RS} 0 0 1 0 ${RS}Z`;
 // short spray arc lines inside the tapped pattern, suggesting water throw
-function arcLines(half){let d='';const n=half?3:5;
- for(const f of [.45,.72]){const r=RS*f;
-  for(let k=0;k<n;k++){const c=half?(-Math.PI/2+(k+.5)*Math.PI/n):(-Math.PI/2+k*2*Math.PI/n),w=half?.22:.3;
-   d+=`M${(Math.cos(c-w)*r).toFixed(1)} ${(Math.sin(c-w)*r).toFixed(1)}A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(Math.cos(c+w)*r).toFixed(1)} ${(Math.sin(c+w)*r).toFixed(1)}`}}
+function arcLines(half){let d='';const n=half?5:12;
+ for(let k=0;k<n;k++){const c=half?(-Math.PI/2+(k+.5)*Math.PI/n):(k*2*Math.PI/n),r0=RS*.16,r1=RS*.9;
+  d+=`M${(Math.cos(c)*r0).toFixed(1)} ${(Math.sin(c)*r0).toFixed(1)}L${(Math.cos(c)*r1).toFixed(1)} ${(Math.sin(c)*r1).toFixed(1)}`}
  return d}
 D.heads.forEach((h,hi)=>{if(h.kind==='valve')return;const half=h.t===180&&h.a!=null,a0=half?h.a:hsh(h.id);
  const tr=`translate(${h.x} ${h.y}) rotate(${a0})`,kind=half?'g':'y';
